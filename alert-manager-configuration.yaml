@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: main-rules-alert-config
+  namespace: monitoring
+spec:
+  route:
+    receiver: 'email'
+    repeatInterval: 30m
+    routes:
+    - matchers:
+      - name: alertname
+        value: HostHighCpuLoad|KubernetesPodCrashLooping
+        matchType: '=~'
+      repeatInterval: 10m
+  receivers:
+  - name: 'email'
+    emailConfigs:
+    - to: 'boettcher.roy@gmail.com'
+      from: 'rbitmail@gmail.com'
+      smarthost: 'smtp.gmail.com:587'
+      authUsername: 'rbitmail@gmail.com'
+      authIdentity: 'rbitmail@gmail.com'
+      authPassword:
+        name: 'gmail-auth'
+        key: password
